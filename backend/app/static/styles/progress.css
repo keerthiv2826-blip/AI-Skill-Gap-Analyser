@@ -1,0 +1,604 @@
+
+/* =====================================================
+   GLOBAL STYLES
+===================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f4f7fc;
+    color: #26344d;
+}
+
+.container {
+    max-width: 1150px;
+    margin: auto;
+    padding: 30px;
+}
+
+/* =====================================================
+   HEADER
+===================================================== */
+
+.page-header {
+    margin-bottom: 25px;
+}
+
+.back-btn {
+    display: inline-block;
+    text-decoration: none;
+    color: #2563eb;
+    font-weight: 600;
+    margin-bottom: 22px;
+}
+
+.page-header h1 {
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.page-header p {
+    color: #8490a3;
+    font-size: 14px;
+}
+
+/* =====================================================
+   WELCOME
+===================================================== */
+
+.welcome-card {
+    background: linear-gradient(110deg, #2563eb, #5793f5);
+    padding: 30px;
+    border-radius: 15px;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.welcome-card h2 {
+    margin-bottom: 10px;
+}
+
+.welcome-card p {
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+.welcome-icon {
+    font-size: 55px;
+}
+
+/* =====================================================
+   SUMMARY CARDS
+===================================================== */
+
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.summary-card {
+    background: white;
+    padding: 22px;
+    border-radius: 13px;
+    border: 1px solid #e9edf4;
+    transition: 0.3s;
+}
+
+.summary-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 22px rgba(30, 70, 130, 0.08);
+}
+
+.summary-icon {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    font-size: 20px;
+}
+
+.blue {
+    background: #eaf1ff;
+}
+
+.green {
+    background: #e7f8ef;
+}
+
+.orange {
+    background: #fff3e2;
+}
+
+.purple {
+    background: #f1eaff;
+}
+
+.summary-card h3 {
+    font-size: 25px;
+    margin-bottom: 6px;
+}
+
+.summary-card p {
+    color: #8792a3;
+    font-size: 13px;
+}
+
+/* =====================================================
+   OVERALL PROGRESS
+===================================================== */
+
+.progress-card,
+.activity-card,
+.development-card {
+    background: white;
+    padding: 25px;
+    border-radius: 13px;
+    border: 1px solid #e9edf4;
+    margin-bottom: 25px;
+}
+
+.section-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.section-title h2,
+.activity-card h2,
+.development-card h2 {
+    font-size: 19px;
+}
+
+.section-title span {
+    color: #2563eb;
+    font-weight: bold;
+}
+
+.progress-track {
+    width: 100%;
+    height: 13px;
+    background: #e9eef7;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #2563eb, #61a0ff);
+    border-radius: 20px;
+    transition: width 0.5s ease;
+}
+
+.progress-card > p {
+    margin-top: 15px;
+    color: #8792a3;
+    font-size: 13px;
+}
+
+/* =====================================================
+   LEARNING ACTIVITIES
+===================================================== */
+
+.section-description {
+    color: #8792a3;
+    font-size: 13px;
+    margin: 9px 0 20px;
+}
+
+.activity-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 19px 0;
+    border-bottom: 1px solid #edf0f5;
+}
+
+.activity-item:last-child {
+    border-bottom: none;
+}
+
+.activity-icon {
+    width: 45px;
+    height: 45px;
+    background: #edf3ff;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    font-size: 21px;
+}
+
+.activity-details {
+    flex: 1;
+}
+
+.activity-details h3 {
+    font-size: 15px;
+    margin-bottom: 6px;
+}
+
+.activity-details p {
+    color: #8792a3;
+    font-size: 12px;
+}
+
+.activity-check {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    color: #65738a;
+    cursor: pointer;
+}
+
+.activity-check input {
+    width: 17px;
+    height: 17px;
+    accent-color: #2563eb;
+    cursor: pointer;
+}
+
+/* =====================================================
+   TECHNICAL SKILL DEVELOPMENT
+===================================================== */
+
+.skill-tracker-section {
+    background: #ffffff;
+    padding: 28px;
+    border-radius: 15px;
+    border: 1px solid #e9edf4;
+    margin-bottom: 25px;
+}
+
+.skill-tracker-section > h2 {
+    font-size: 21px;
+    color: #26344d;
+    margin-bottom: 10px;
+}
+
+/* SKILL STATISTICS */
+
+.skill-statistics {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin: 25px 0;
+}
+
+.skill-stat-card {
+    background: #f7f9ff;
+    border: 1px solid #e9edf4;
+    padding: 20px;
+    border-radius: 12px;
+}
+
+.skill-stat-card h3 {
+    font-size: 27px;
+    color: #2563eb;
+    margin-bottom: 7px;
+}
+
+.skill-stat-card p {
+    color: #8490a3;
+    font-size: 13px;
+}
+
+/* INDIVIDUAL SKILL CARDS */
+
+.skill-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 20px;
+}
+
+.individual-skill-card {
+    background: #ffffff;
+    border: 1px solid #e6ebf3;
+    border-radius: 13px;
+    padding: 21px;
+    transition: 0.3s ease;
+}
+
+.individual-skill-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(30, 70, 130, 0.08);
+}
+
+.individual-skill-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.individual-skill-details h3 {
+    font-size: 17px;
+    color: #26344d;
+    margin-bottom: 6px;
+}
+
+.individual-skill-details p {
+    font-size: 12px;
+    color: #8792a3;
+}
+
+/* PROFICIENCY BADGES */
+
+.proficiency-badge {
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.level-1 {
+    background: #fff3e2;
+    color: #d97706;
+}
+
+.level-2 {
+    background: #eaf1ff;
+    color: #2563eb;
+}
+
+.level-3 {
+    background: #e7f8ef;
+    color: #198754;
+}
+
+/* SKILL PROGRESS BAR */
+
+.skill-progress-track {
+    width: 100%;
+    height: 9px;
+    background: #e9eef7;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.skill-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #2563eb, #61a0ff);
+    border-radius: 20px;
+    transition: width 0.5s ease;
+}
+
+.skill-progress-footer {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+    color: #8792a3;
+    font-size: 12px;
+}
+
+.skill-progress-footer strong {
+    color: #2563eb;
+}
+
+/* UPDATE SKILL BUTTON */
+
+.update-skill-btn {
+    margin-top: 18px;
+    padding: 9px 16px;
+    border: none;
+    border-radius: 7px;
+    background: #edf3ff;
+    color: #2563eb;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.update-skill-btn:hover {
+    background: #2563eb;
+    color: #ffffff;
+}
+
+/* =====================================================
+   SKILL IMPROVEMENT HISTORY
+===================================================== */
+
+.skill-history-heading {
+    font-size: 19px;
+    color: #26344d;
+    margin-top: 35px;
+    margin-bottom: 10px;
+}
+
+.skill-history-list {
+    margin-top: 18px;
+}
+
+.skill-history-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 17px;
+    border: 1px solid #e9edf4;
+    border-radius: 10px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+}
+
+.skill-history-details h3 {
+    font-size: 15px;
+    margin-bottom: 5px;
+}
+
+.skill-history-details p {
+    color: #8792a3;
+    font-size: 12px;
+}
+
+.skill-level-change {
+    color: #198754;
+    background: #e7f8ef;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.skill-history-item small {
+    color: #8792a3;
+    font-size: 11px;
+}
+
+.empty-message {
+    padding: 20px;
+    background: #f7f9ff;
+    border-radius: 10px;
+    color: #8792a3;
+    font-size: 13px;
+}
+
+/* =====================================================
+   CAREER DEVELOPMENT
+===================================================== */
+
+.development-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 0;
+    border-bottom: 1px solid #edf0f5;
+}
+
+.development-item:last-child {
+    border-bottom: none;
+}
+
+.development-item h3 {
+    font-size: 15px;
+    margin-bottom: 6px;
+}
+
+.development-item p {
+    color: #8792a3;
+    font-size: 12px;
+}
+
+.development-item span {
+    color: #2563eb;
+    background: #edf3ff;
+    padding: 10px 13px;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+/* =====================================================
+   RESET
+===================================================== */
+
+.reset-area {
+    text-align: center;
+    margin: 25px 0;
+}
+
+#resetProgress {
+    padding: 12px 20px;
+    background: #fff0f1;
+    color: #dc3545;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+#resetProgress:hover {
+    background: #ffe0e3;
+}
+
+#statusMessage {
+    color: #198754;
+    margin-top: 12px;
+    font-size: 13px;
+}
+
+/* =====================================================
+   RESPONSIVE DESIGN
+===================================================== */
+
+@media (max-width: 850px) {
+
+    .summary-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .skill-statistics {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .skill-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 550px) {
+
+    .container {
+        padding: 18px;
+    }
+
+    .summary-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome-icon {
+        display: none;
+    }
+
+    .activity-item {
+        flex-wrap: wrap;
+    }
+
+    .activity-check {
+        margin-left: 60px;
+    }
+
+    .section-title {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .skill-tracker-section {
+        padding: 18px;
+    }
+
+    .skill-statistics {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .skill-stat-card {
+        padding: 14px;
+    }
+
+    .individual-skill-card {
+        padding: 16px;
+    }
+
+    .skill-history-item {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}

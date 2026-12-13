@@ -1,0 +1,443 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Profile | SkillAnalyzer</title>
+
+    <!-- Profile CSS -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='styles/profile.css') }}">
+
+    <!-- PDF.js library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
+    <!-- Mammoth library for DOCX -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js"></script>
+
+</head>
+
+<body>
+
+<div class="profile-container">
+
+    <!-- HEADER -->
+    <header class="page-header">
+
+        <div>
+            <h1>My Profile</h1>
+            <p>Manage your personal information and career details.</p>
+        </div>
+
+        <a href="{{ url_for('dashboard_page') }}" class="back-btn">
+            ← Back to Dashboard
+        </a>
+
+    </header>
+
+
+    <!-- PROFILE OVERVIEW -->
+    <section class="profile-card">
+
+        <div class="profile-top">
+
+            <div class="avatar" id="avatar">U</div>
+
+            <div>
+                <h2 id="displayName">Your Profile</h2>
+
+                <p id="displayEmail">Add your email address</p>
+
+                <span class="profile-label">
+                    Student Profile
+                </span>
+            </div>
+
+        </div>
+
+        <!-- PROFILE COMPLETION -->
+        <div class="completion-section">
+
+            <div class="completion-heading">
+                <span>Profile Completion</span>
+                <strong id="completionText">0%</strong>
+            </div>
+
+            <div class="progress-track">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+
+            <p>
+                Complete your profile to improve your career preparation.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- RESUME UPLOAD -->
+    <section class="section-card">
+
+        <div class="section-heading">
+            <div>
+                <h2>📄 Resume Information</h2>
+                <p>Upload your resume to automatically fill your profile.</p>
+            </div>
+        </div>
+
+        <div class="upload-area">
+
+            <div class="upload-icon">📄</div>
+
+            <h3>Upload Your Resume</h3>
+
+            <p>Choose a PDF or DOCX file</p>
+
+            <input
+                type="file"
+                id="resumeFile"
+                accept=".pdf,.docx"
+                hidden
+            >
+
+            <button
+                type="button"
+                class="secondary-btn"
+                onclick="document.getElementById('resumeFile').click()"
+            >
+                Choose Resume
+            </button>
+
+            <p id="fileName">No file selected</p>
+
+            <button
+                type="button"
+                class="primary-btn"
+                id="uploadBtn"
+            >
+                Upload & Extract Details
+            </button>
+
+            <p
+                id="uploadMessage"
+                class="message"
+                role="status"
+                aria-live="polite"
+            ></p>
+
+        </div>
+
+    </section>
+
+
+    <!-- PROFILE FORM -->
+    <form id="profileForm" novalidate>
+
+        <!-- PERSONAL INFORMATION -->
+        <section class="section-card">
+
+            <div class="section-heading">
+                <div>
+                    <h2>👤 Personal Information</h2>
+                    <p>Your basic personal details.</p>
+                </div>
+            </div>
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input
+                        type="text"
+                        id="name"
+                        placeholder="Enter your full name"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Enter your email"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input
+                        type="tel"
+                        id="phone"
+                        placeholder="Enter your phone number"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="location">Location</label>
+                    <input
+                        type="text"
+                        id="location"
+                        placeholder="Enter your city"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="linkedin">LinkedIn Profile</label>
+                    <input
+                        type="url"
+                        id="linkedin"
+                        placeholder="Enter LinkedIn URL"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="github">GitHub Profile</label>
+                    <input
+                        type="url"
+                        id="github"
+                        placeholder="Enter GitHub URL"
+                    >
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- EDUCATION DETAILS -->
+        <section class="section-card">
+
+            <div class="section-heading">
+                <div>
+                    <h2>🎓 Education Details</h2>
+                    <p>Your academic background.</p>
+                </div>
+            </div>
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="qualification">Qualification</label>
+                    <input
+                        type="text"
+                        id="qualification"
+                        placeholder="BE / BTech / Diploma"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="college">College Name</label>
+                    <input
+                        type="text"
+                        id="college"
+                        placeholder="Enter college name"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="branch">Department / Branch</label>
+                    <input
+                        type="text"
+                        id="branch"
+                        placeholder="Computer Science"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="graduation_year">Graduation Year</label>
+                    <input
+                        type="number"
+                        id="graduation_year"
+                        placeholder="2027"
+                        min="2000"
+                        max="2100"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="cgpa">CGPA / Percentage</label>
+                    <input
+                        type="text"
+                        id="cgpa"
+                        placeholder="Enter your CGPA"
+                    >
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- TECHNICAL SKILLS -->
+        <section class="section-card">
+
+            <div class="section-heading">
+                <div>
+                    <h2>💻 Technical Skills</h2>
+                    <p>
+                        Skills identified from your resume.
+                        You can edit them.
+                    </p>
+                </div>
+            </div>
+
+            <div class="form-group">
+
+                <label for="skills">Your Technical Skills</label>
+
+                <textarea
+                    id="skills"
+                    rows="5"
+                    placeholder="HTML, CSS, Java, Python, MySQL"
+                ></textarea>
+
+                <small>
+                    Separate each skill using a comma.
+                </small>
+
+            </div>
+
+        </section>
+
+
+        <!-- CAREER PREFERENCES -->
+        <section class="section-card">
+
+            <div class="section-heading">
+                <div>
+                    <h2>🎯 Career Preferences</h2>
+                    <p>
+                        Tell us what kind of job you are looking for.
+                    </p>
+                </div>
+            </div>
+
+            <div class="form-grid">
+
+                <div class="form-group">
+
+                    <label for="job_role">Preferred Job Role</label>
+
+                    <select id="job_role">
+
+                        <option value="">Select Job Role</option>
+
+                        <option value="Software Developer">
+                            Software Developer
+                        </option>
+
+                        <option value="Web Developer">
+                            Web Developer
+                        </option>
+
+                        <option value="Java Developer">
+                            Java Developer
+                        </option>
+
+                        <option value="Python Developer">
+                            Python Developer
+                        </option>
+
+                        <option value="Data Analyst">
+                            Data Analyst
+                        </option>
+
+                        <option value="AI / ML Engineer">
+                            AI / ML Engineer
+                        </option>
+
+                        <option value="Full Stack Developer">
+                            Full Stack Developer
+                        </option>
+
+                        <option value="Software Tester">
+                            Software Tester
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div class="form-group">
+                    <label for="preferred_company">
+                        Preferred Company
+                    </label>
+
+                    <input
+                        type="text"
+                        id="preferred_company"
+                        placeholder="Infosys, TCS, Deloitte"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="career_interest">
+                        Career Interests
+                    </label>
+
+                    <input
+                        type="text"
+                        id="career_interest"
+                        placeholder="Web Development, AI, Data Science"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="job_location">
+                        Preferred Job Location
+                    </label>
+
+                    <input
+                        type="text"
+                        id="job_location"
+                        placeholder="Bangalore, Pune, Hyderabad"
+                    >
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SAVE PROFILE -->
+        <section class="save-section">
+
+            <button
+                type="button"
+                class="reset-btn"
+                id="resetBtn"
+            >
+                Reset Changes
+            </button>
+
+            <button
+                type="submit"
+                class="primary-btn save-btn"
+            >
+                Save Profile
+            </button>
+
+        </section>
+
+        <!-- SAVE STATUS -->
+        <p
+            id="saveMessage"
+            class="message"
+            role="status"
+            aria-live="polite"
+        ></p>
+
+    </form>
+
+</div>
+
+
+<!-- PROFILE JAVASCRIPT -->
+<script src="{{ url_for('static', filename='profile.js') }}?v=4"></script>
+
+</body>
+</html>

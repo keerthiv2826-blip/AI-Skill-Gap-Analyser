@@ -1,0 +1,415 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f4f7fc;
+    color: #26344d;
+}
+
+.page-container {
+    min-height: 100vh;
+}
+
+.top-header {
+    height: 70px;
+    padding: 0 8%;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+}
+
+.back-link {
+    text-decoration: none;
+    color: #4263eb;
+    font-weight: 600;
+}
+
+.brand {
+    font-size: 22px;
+    font-weight: bold;
+    color: #26344d;
+}
+
+.brand span {
+    color: #4263eb;
+}
+
+.assessment-container {
+    max-width: 850px;
+    margin: 45px auto;
+    padding: 0 20px;
+}
+
+.intro-section {
+    text-align: center;
+    margin-bottom: 30px;
+    animation: fadeIn 0.6s ease;
+}
+
+.tag {
+    display: inline-block;
+    background: #e8efff;
+    color: #4263eb;
+    padding: 7px 14px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.intro-section h1 {
+    font-size: 32px;
+    margin: 15px 0 10px;
+}
+
+.intro-section p,
+.sub-text {
+    color: #77839a;
+    line-height: 1.6;
+}
+
+.setup-card,
+.quiz-card,
+.result-card {
+    background: white;
+    padding: 32px;
+    border-radius: 15px;
+    box-shadow: 0 8px 30px rgba(36, 55, 90, 0.07);
+    animation: slideUp 0.4s ease;
+}
+
+.setup-card h2 {
+    margin-bottom: 8px;
+}
+
+.sub-text {
+    margin-bottom: 25px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 9px;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.form-group select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #dce3ef;
+    border-radius: 8px;
+    background: white;
+    color: #26344d;
+    outline: none;
+    font-size: 14px;
+}
+
+.form-group select:focus {
+    border-color: #4263eb;
+}
+
+button {
+    border: none;
+    cursor: pointer;
+    border-radius: 8px;
+    padding: 13px 20px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.2s ease;
+}
+
+button:hover {
+    transform: translateY(-2px);
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.primary-btn {
+    background: #4263eb;
+    color: white;
+}
+
+.primary-btn:hover {
+    background: #3152d5;
+}
+
+.setup-card .primary-btn {
+    width: 100%;
+    margin-top: 5px;
+}
+
+.api-note {
+    margin-top: 17px;
+    color: #8290a5;
+    font-size: 12px;
+    line-height: 1.5;
+    text-align: center;
+}
+
+.message {
+    text-align: center;
+    margin-top: 14px;
+    color: #4263eb;
+    font-size: 13px;
+}
+
+.quiz-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.small-label {
+    color: #4263eb;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.quiz-top h2 {
+    margin-top: 7px;
+}
+
+.question-count {
+    color: #68758b;
+    font-size: 13px;
+}
+
+.progress-background {
+    height: 8px;
+    background: #edf0f7;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 30px;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: #4263eb;
+    transition: width 0.3s ease;
+}
+
+.question-area h3 {
+    font-size: 20px;
+    line-height: 1.5;
+    margin: 12px 0 22px;
+}
+
+.options-container {
+    display: grid;
+    gap: 12px;
+}
+
+.option {
+    border: 1px solid #dce3ef;
+    border-radius: 9px;
+    padding: 15px;
+    cursor: pointer;
+    transition: 0.2s ease;
+    line-height: 1.5;
+}
+
+.option:hover {
+    border-color: #4263eb;
+    background: #f5f7ff;
+}
+
+.option.selected {
+    border-color: #4263eb;
+    background: #edf1ff;
+    color: #3152d5;
+    font-weight: 600;
+}
+
+.quiz-buttons {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 30px;
+}
+
+.secondary-btn {
+    background: #edf0f7;
+    color: #34425a;
+}
+
+.submit-btn {
+    background: #16a36a;
+    color: white;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.result-card {
+    text-align: center;
+}
+
+.result-icon {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    margin: 0 auto 15px;
+    display: grid;
+    place-items: center;
+    background: #e3f8ee;
+    color: #16a36a;
+    font-size: 30px;
+}
+
+.result-card > p {
+    color: #77839a;
+    margin-top: 8px;
+}
+
+.score-box {
+    background: #f3f6ff;
+    padding: 25px;
+    border-radius: 12px;
+    margin: 25px 0;
+}
+
+.score-box span {
+    color: #68758b;
+}
+
+.score-box h1 {
+    font-size: 42px;
+    color: #4263eb;
+    margin: 10px 0;
+}
+
+.score-box p {
+    color: #16a36a;
+    font-weight: bold;
+}
+
+.result-details {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.result-details div {
+    background: #f8f9fc;
+    padding: 17px 8px;
+    border-radius: 9px;
+}
+
+.result-details h3 {
+    color: #4263eb;
+    font-size: 22px;
+}
+
+.result-details p {
+    color: #77839a;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.review-container {
+    text-align: left;
+    margin: 25px 0;
+}
+
+.review-item {
+    border: 1px solid #e4e9f2;
+    border-radius: 9px;
+    padding: 16px;
+    margin-bottom: 12px;
+}
+
+.review-item h4 {
+    margin-bottom: 10px;
+    line-height: 1.5;
+}
+
+.review-item p {
+    font-size: 13px;
+    line-height: 1.6;
+    margin-top: 5px;
+}
+
+.correct-answer {
+    color: #138653;
+}
+
+.wrong-answer {
+    color: #d94b4b;
+}
+
+.dashboard-link {
+    display: block;
+    color: #4263eb;
+    text-decoration: none;
+    margin-top: 20px;
+    font-size: 14px;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 600px) {
+    .top-header {
+        padding: 0 5%;
+    }
+
+    .assessment-container {
+        margin: 25px auto;
+    }
+
+    .setup-card,
+    .quiz-card,
+    .result-card {
+        padding: 22px 17px;
+    }
+
+    .intro-section h1 {
+        font-size: 26px;
+    }
+
+    .quiz-top {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .quiz-buttons {
+        flex-wrap: wrap;
+    }
+
+    .quiz-buttons button {
+        flex: 1;
+    }
+}

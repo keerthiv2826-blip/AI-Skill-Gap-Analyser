@@ -1,0 +1,483 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Skill Gap Analysis | SkillAnalyzer</title>
+
+    <!-- Bootstrap -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <!-- Main CSS -->
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='styles/skillgapanalysis.css') }}"
+    >
+
+    <!-- Professional CSS -->
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='styles/skillgap-professional.css') }}"
+    >
+
+    <!-- Dropdown Styling -->
+    <style>
+        .selection-card .job-search-area select {
+            display: block;
+            width: 100%;
+            height: 58px;
+            min-height: 58px;
+            box-sizing: border-box;
+            padding: 0 45px 0 18px;
+
+            color: #17345f;
+            background-color: #fbfdff;
+
+            border: 1px solid #d5e1f2;
+            border-radius: 13px;
+
+            font-family: inherit;
+            font-size: 16px;
+            font-weight: 600;
+
+            appearance: none;
+            -webkit-appearance: none;
+
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%232563eb' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+
+            background-repeat: no-repeat;
+            background-position: right 16px center;
+            background-size: 18px;
+
+            box-shadow: 0 2px 8px rgba(30, 64, 120, 0.05);
+
+            cursor: pointer;
+            outline: none;
+            transition: all 0.2s ease;
+        }
+
+        .selection-card .job-search-area select:hover {
+            border-color: #93b4f8;
+            background-color: #ffffff;
+        }
+
+        .selection-card .job-search-area select:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+        }
+
+        .selection-card .job-search-area label {
+            display: block;
+            margin-bottom: 12px;
+            color: #17345f;
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .selection-card .job-search-area select:disabled {
+            cursor: not-allowed;
+            opacity: 0.65;
+        }
+
+        .selection-card .job-search-area select option {
+            color: #17345f;
+            background: #ffffff;
+            padding: 10px;
+        }
+
+        @media (max-width: 600px) {
+            .selection-card .job-search-area select {
+                height: 54px;
+                min-height: 54px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- PAGE HEADER -->
+
+    <header class="page-header">
+
+        <a href="/dashboard" class="back-btn">
+            ← Back to Dashboard
+        </a>
+
+        <h1>Skill Gap Analysis</h1>
+
+        <p>
+            Compare your current skills with the skills required
+            for your dream IT job anywhere in India.
+        </p>
+
+    </header>
+
+
+    <!-- JOB SEARCH SECTION -->
+
+    <section class="selection-card">
+
+        <h2>Find Your Dream IT Job</h2>
+
+        <p>
+            Explore live Adzuna IT job opportunities across India.
+            Choose a job category, role and preferred location.
+        </p>
+
+
+        <!-- CATEGORY AND ROLE SELECTION -->
+
+        <div class="job-search-area">
+
+            <!-- IT CATEGORY -->
+
+            <div class="search-field">
+
+                <label for="jobCategory">
+                    IT Job Category
+                </label>
+
+                <select id="jobCategory" required>
+
+                    <option value="">
+                        -- Loading IT categories --
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- JOB ROLE -->
+
+            <div class="search-field">
+
+                <label for="jobKeyword">
+                    Select Job Role
+                </label>
+
+                <select id="jobKeyword" required disabled>
+
+                    <option value="">
+                        -- Select a category first --
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- LOCATION -->
+
+            <div class="search-field">
+
+                <label for="jobLocation">
+                    Preferred Location
+                </label>
+
+                <select id="jobLocation" required>
+
+                    <option value="all" selected>
+                        All India
+                    </option>
+
+                    <option value="Bengaluru">
+                        Bengaluru, Karnataka
+                    </option>
+
+                    <option value="Mumbai">
+                        Mumbai, Maharashtra
+                    </option>
+
+                    <option value="Pune">
+                        Pune, Maharashtra
+                    </option>
+
+                    <option value="Hyderabad">
+                        Hyderabad, Telangana
+                    </option>
+
+                    <option value="Chennai">
+                        Chennai, Tamil Nadu
+                    </option>
+
+                    <option value="Delhi">
+                        Delhi
+                    </option>
+
+                    <option value="Noida">
+                        Noida, Uttar Pradesh
+                    </option>
+
+                    <option value="Gurugram">
+                        Gurugram, Haryana
+                    </option>
+
+                    <option value="Kolkata">
+                        Kolkata, West Bengal
+                    </option>
+
+                    <option value="Ahmedabad">
+                        Ahmedabad, Gujarat
+                    </option>
+
+                    <option value="Kochi">
+                        Kochi, Kerala
+                    </option>
+
+                    <option value="Jaipur">
+                        Jaipur, Rajasthan
+                    </option>
+
+                    <option value="Coimbatore">
+                        Coimbatore, Tamil Nadu
+                    </option>
+
+                    <option value="Indore">
+                        Indore, Madhya Pradesh
+                    </option>
+
+                    <option value="Chandigarh">
+                        Chandigarh
+                    </option>
+
+                    <option value="Thiruvananthapuram">
+                        Thiruvananthapuram, Kerala
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- SEARCH BUTTON -->
+
+            <button
+                type="button"
+                id="searchJobsBtn"
+                disabled
+            >
+                Search Live Jobs
+            </button>
+
+        </div>
+
+
+        <!-- SEARCH STATUS -->
+
+        <p
+            id="jobSearchMessage"
+            role="status"
+            aria-live="polite"
+        ></p>
+
+
+        <!-- AVAILABLE JOB OPPORTUNITIES -->
+
+        <section id="jobResultsSection" hidden>
+
+            <h2>Available Job Opportunities</h2>
+
+            <p>
+                Explore live IT vacancies and select a job to compare
+                its required skills with your current skills.
+            </p>
+
+            <div
+                id="jobCardsContainer"
+                class="job-cards-container"
+            ></div>
+
+        </section>
+
+
+        <!-- SELECTED JOB -->
+
+        <div class="role-selection">
+
+            <label for="jobRole">
+                Selected Job Opportunity
+            </label>
+
+            <select id="jobRole" required disabled>
+
+                <option value="">
+                    -- Search for jobs first --
+                </option>
+
+            </select>
+
+
+            <button
+                type="button"
+                id="analyzeBtn"
+                disabled
+            >
+                Analyze My Skills
+            </button>
+
+        </div>
+
+
+        <!-- SELECTION STATUS -->
+
+        <p
+            id="selectionMessage"
+            role="status"
+            aria-live="polite"
+        ></p>
+
+    </section>
+
+
+    <!-- ANALYSIS RESULTS -->
+
+    <section
+        id="resultSection"
+        class="result-section"
+        hidden
+    >
+
+        <!-- SKILL MATCH SCORE -->
+
+        <div class="score-card">
+
+            <h2>Your Skill Match</h2>
+
+            <div
+                class="score-circle"
+                id="scoreCircle"
+            >
+
+                <span id="matchPercentage">0%</span>
+
+            </div>
+
+            <p id="matchMessage">
+                Your job readiness result will appear here.
+            </p>
+
+        </div>
+
+
+        <!-- MATCHING AND MISSING SKILLS -->
+
+        <div class="skills-grid">
+
+            <div class="skill-card">
+
+                <h3>✓ Matching Skills</h3>
+
+                <div
+                    id="matchingSkills"
+                    class="skill-list"
+                ></div>
+
+            </div>
+
+
+            <div class="skill-card missing-card">
+
+                <h3>✕ Missing Skills</h3>
+
+                <div
+                    id="missingSkills"
+                    class="skill-list"
+                ></div>
+
+            </div>
+        </div>
+
+
+        <!-- LEARNING RECOMMENDATIONS -->
+
+        <div class="recommendation-card">
+
+            <h2>Recommended Skills to Learn</h2>
+
+            <p>
+                Explore learning resources and develop the skills
+                required for your selected IT job.
+            </p>
+
+            <div
+                id="recommendations"
+                class="skill-list"
+            ></div>
+
+        </div>
+
+
+        <!-- ACTION BUTTONS -->
+
+        <div class="action-area">
+
+            <button
+                type="button"
+                id="saveAnalysisBtn"
+            >
+                Save Analysis
+            </button>
+
+
+            <button
+                type="button"
+                id="reAnalyzeBtn"
+            >
+                Analyze Another Role
+            </button>
+
+        </div>
+
+
+        <!-- SAVE STATUS -->
+
+        <p
+            id="saveMessage"
+            role="status"
+            aria-live="polite"
+        ></p>
+
+    </section>
+
+
+    <!-- EMPTY STATE -->
+
+    <section
+        id="emptySection"
+        class="empty-card"
+    >
+
+        <div class="empty-icon">📊</div>
+
+        <h2>Ready to Check Your Skills?</h2>
+
+        <p>
+            Select an IT category, choose a job role and search
+            for live vacancies across India. Analyze your skills
+            and discover what you need to learn.
+        </p>
+
+    </section>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+
+<script
+    src="{{ url_for('static', filename='js/skillgapanalysis.js') }}"
+></script>
+
+</body>
+</html>

@@ -1,0 +1,429 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Interview Studio | SkillAnalyzer</title>
+
+    <!-- Flask Static CSS -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='styles/interview.css') }}">
+</head>
+
+<body>
+
+<div class="interview-container">
+
+    <!-- HEADER -->
+    <header class="page-header">
+
+        <div>
+            <h1>💬 AI Interview Studio</h1>
+
+            <p>
+                Practice technical and HR mock interviews
+                tailored to your job role.
+            </p>
+        </div>
+
+        <a href="{{ url_for('dashboard_page') }}" class="back-btn">
+            ← Back to Dashboard
+        </a>
+
+    </header>
+
+
+    <!-- INTERVIEW CONTROL BAR -->
+    <section class="control-bar">
+
+        <!-- JOB ROLE -->
+        <div class="control-group">
+
+            <label for="roleSelect">Target Job Role</label>
+
+            <select id="roleSelect">
+
+                <option value="Software Developer">Software Developer</option>
+                <option value="Web Developer">Web Developer</option>
+                <option value="Java Developer">Java Developer</option>
+                <option value="Python Developer">Python Developer</option>
+                <option value="Data Analyst">Data Analyst</option>
+                <option value="AI / ML Engineer">AI / ML Engineer</option>
+                <option value="Full Stack Developer">Full Stack Developer</option>
+                <option value="Software Tester">Software Tester</option>
+
+            </select>
+
+        </div>
+
+
+        <!-- INTERVIEW TRACK -->
+        <div class="control-group">
+
+            <label>Interview Track</label>
+
+            <div class="mode-pills" id="modePills">
+
+                <button type="button"
+                        class="pill active"
+                        data-mode="technical">
+                    💻 Technical
+                </button>
+
+                <button type="button"
+                        class="pill"
+                        data-mode="hr">
+                    🤝 HR &amp; Behavioral
+                </button>
+
+                <button type="button"
+                        class="pill"
+                        data-mode="rapid">
+                    ⚡ Rapid Fire
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- START INTERVIEW BUTTON -->
+        <div class="control-group start-interview-group">
+
+            <label>Ready to Practice?</label>
+
+            <button type="button"
+                    id="startInterviewBtn"
+                    class="primary-btn"
+                    onclick="startInterview()">
+                🚀 Start Interview
+            </button>
+
+        </div>
+
+
+        <!-- SESSION STATISTICS -->
+        <div class="session-stats">
+
+            <div class="stat-pill">
+                <span>Answered</span>
+                <strong id="answeredCount">0 / 5</strong>
+            </div>
+
+            <div class="stat-pill">
+                <span>Avg Score</span>
+                <strong id="avgScore">0%</strong>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- MAIN COCKPIT GRID -->
+    <div class="cockpit-grid">
+
+
+        <!-- LEFT: QUESTION AND ANSWER ARENA -->
+        <main class="arena-card">
+
+
+            <!-- QUESTION META -->
+            <div class="question-meta">
+
+                <span class="q-badge" id="questionNumber">
+                    Loading...
+                </span>
+
+                <span class="difficulty-badge" id="difficultyBadge">
+                    Technical
+                </span>
+
+                <span class="api-source-badge" id="apiSourceBadge">
+                    🧠 Local Question Bank
+                </span>
+
+
+                <!-- TIMER -->
+                <div class="timer-box" id="timerBox">
+
+                    <span>⏱</span>
+
+                    <strong id="timerDisplay">
+                        02:00
+                    </strong>
+
+                    <button type="button"
+                            id="toggleTimerBtn"
+                            class="mini-btn">
+                        Pause
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- QUESTION PROMPT -->
+            <div class="question-stage">
+
+                <h2 id="questionText">
+                    Preparing your interview question...
+                </h2>
+
+                <p class="question-hint" id="questionHint">
+                    Please start your interview to load questions
+                    for your selected job role.
+                </p>
+
+            </div>
+
+
+            <!-- QUICK REFERENCE OPTIONS -->
+            <div class="api-options-box hidden" id="apiOptionsBox">
+
+                <span class="options-label">
+                    Quick Reference Options:
+                </span>
+
+                <div class="options-grid" id="apiOptionsGrid">
+                </div>
+
+            </div>
+
+
+            <!-- ANSWER AREA -->
+            <div class="answer-area">
+
+                <div class="answer-toolbar">
+
+                    <label for="userAnswer">
+                        Your Interview Explanation
+                    </label>
+
+                    <button type="button"
+                            id="micBtn"
+                            class="mic-btn">
+                        🎙️ Speak Answer
+                    </button>
+
+                </div>
+
+
+                <textarea
+                    id="userAnswer"
+                    rows="6"
+                    placeholder="Explain your answer clearly in your own words, or click Speak Answer..."
+                ></textarea>
+
+
+                <!-- ANSWER FOOTER -->
+                <div class="answer-footer">
+
+                    <span id="wordCount">
+                        0 words
+                    </span>
+
+                    <div class="action-buttons">
+
+                        <button type="button"
+                                id="refreshApiBtn"
+                                class="secondary-btn">
+                            ↻ New Questions
+                        </button>
+
+                        <button type="button"
+                                id="skipBtn"
+                                class="secondary-btn">
+                            Skip →
+                        </button>
+
+                        <button type="button"
+                                id="submitAnswerBtn"
+                                class="primary-btn">
+                            Evaluate Answer ✨
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- EVALUATION FEEDBACK -->
+            <div class="feedback-panel hidden" id="feedbackPanel">
+
+
+                <!-- FEEDBACK HEADER -->
+                <div class="feedback-header">
+
+                    <div>
+
+                        <h3>Evaluation Feedback</h3>
+
+                        <p id="feedbackSummary">
+                            Your evaluation will appear here.
+                        </p>
+
+                    </div>
+
+                    <div class="score-ring" id="scoreRing">
+
+                        <strong id="questionScore">
+                            0%
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <!-- FEEDBACK METRICS -->
+                <div class="feedback-metrics">
+
+                    <div class="metric-item">
+
+                        <span>Clarity &amp; Depth</span>
+
+                        <div class="mini-bar">
+                            <div id="barDepth"></div>
+                        </div>
+
+                    </div>
+
+
+                    <div class="metric-item">
+
+                        <span>Concept Match</span>
+
+                        <div class="mini-bar">
+                            <div id="barKeywords"></div>
+                        </div>
+
+                    </div>
+
+
+                    <div class="metric-item">
+
+                        <span>Structure</span>
+
+                        <div class="mini-bar">
+                            <div id="barStructure"></div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- KEYWORDS -->
+                <div class="keywords-box">
+
+                    <strong>Key Concepts &amp; Terms:</strong>
+
+                    <div id="detectedKeywords" class="tag-list">
+                    </div>
+
+                </div>
+
+
+                <!-- EXPECTED ANSWER -->
+                <div class="sample-answer-box">
+
+                    <strong>
+                        💡 Expected Answer / Reference Solution:
+                    </strong>
+
+                    <p id="sampleAnswerText"></p>
+
+                </div>
+
+
+                <!-- NEXT QUESTION -->
+                <div class="next-row">
+
+                    <button type="button"
+                            id="nextQuestionBtn"
+                            class="primary-btn">
+                        Next Question →
+                    </button>
+
+                </div>
+
+            </div>
+
+        </main>
+
+
+        <!-- RIGHT: COACHING SIDEBAR -->
+        <aside class="coach-sidebar">
+
+
+            <!-- STAR FRAMEWORK -->
+            <div class="coach-card">
+
+                <h3>🧭 STAR Answer Blueprint</h3>
+
+                <p class="coach-sub">
+                    Structure every explanation cleanly:
+                </p>
+
+                <ul class="star-list">
+
+                    <li>
+                        <strong>S — Situation:</strong>
+                        Context or problem domain.
+                    </li>
+
+                    <li>
+                        <strong>T — Task:</strong>
+                        What needs to be solved or built.
+                    </li>
+
+                    <li>
+                        <strong>A — Action:</strong>
+                        Tools, logic, or steps you apply.
+                    </li>
+
+                    <li>
+                        <strong>R — Result:</strong>
+                        Expected outcome or trade-off.
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+            <!-- SESSION ROADMAP -->
+            <div class="coach-card">
+
+                <h3>📋 Session Roadmap</h3>
+
+                <div class="roadmap-list" id="roadmapList">
+                </div>
+
+                <button type="button"
+                        id="restartSessionBtn"
+                        class="reset-session-btn">
+                    ↻ Fetch Fresh Questions
+                </button>
+
+            </div>
+
+        </aside>
+
+    </div>
+
+</div>
+
+
+<!-- Flask Static JavaScript -->
+<script src="{{ url_for('static', filename='js/interview.js') }}"></script>
+
+</body>
+</html>

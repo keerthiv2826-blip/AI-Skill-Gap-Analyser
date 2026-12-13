@@ -1,0 +1,229 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f4f7fc;
+    color: #263449;
+}
+
+.page-container {
+    max-width: 950px;
+    margin: 35px auto;
+    padding: 20px;
+}
+
+.top-header {
+    margin-bottom: 25px;
+}
+
+.top-header h2 {
+    margin-top: 20px;
+    color: #183b70;
+    font-size: 28px;
+}
+
+.top-header p,
+.section-heading p {
+    color: #718096;
+    margin-top: 7px;
+}
+
+.back-btn {
+    display: inline-block;
+    text-decoration: none;
+    background: #2563eb;
+    color: white;
+    padding: 10px 16px;
+    border-radius: 7px;
+}
+
+.upload-card,
+.skills-card {
+    background: white;
+    padding: 30px;
+    border-radius: 14px;
+    margin-bottom: 25px;
+    box-shadow: 0 5px 20px rgba(30, 64, 120, 0.07);
+}
+
+.upload-card {
+    text-align: center;
+    border: 2px dashed #c5d7f5;
+}
+
+.upload-icon {
+    font-size: 45px;
+    margin-bottom: 12px;
+}
+
+.upload-card h2,
+.skills-card h2 {
+    color: #183b70;
+    margin-bottom: 10px;
+}
+
+.upload-card p {
+    color: #718096;
+    margin-bottom: 18px;
+}
+
+#resumeFile {
+    display: none;
+}
+
+.choose-btn {
+    display: inline-block;
+    padding: 11px 22px;
+    background: #eaf1ff;
+    color: #2563eb;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.file-name {
+    margin-top: 15px;
+    font-size: 14px;
+    color: #34445b;
+}
+
+.primary-btn,
+.save-btn {
+    border: none;
+    padding: 12px 20px;
+    border-radius: 7px;
+    background: #2563eb;
+    color: white;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.primary-btn:hover,
+.save-btn:hover {
+    background: #174bb8;
+    transform: translateY(-1px);
+}
+
+#uploadBtn {
+    margin-top: 10px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.skill-count {
+    background: #eaf1ff;
+    color: #2563eb;
+    padding: 8px 13px;
+    border-radius: 20px;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.add-skill {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 22px;
+}
+
+.add-skill input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid #d5deec;
+    border-radius: 7px;
+    outline: none;
+}
+
+.add-skill input:focus {
+    border-color: #2563eb;
+}
+
+.skills-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    min-height: 45px;
+    margin-bottom: 25px;
+}
+
+.skill-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #edf3ff;
+    color: #244d91;
+    padding: 9px 12px;
+    border-radius: 20px;
+    font-size: 14px;
+    animation: appear 0.25s ease;
+}
+
+.remove-skill {
+    border: none;
+    background: transparent;
+    color: #dc3545;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.empty-message {
+    color: #8a96a8;
+    font-size: 14px;
+}
+
+.save-btn {
+    background: #16834a;
+}
+
+.save-btn:hover {
+    background: #11683b;
+}
+
+.message {
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 600px) {
+    .page-container {
+        margin: 15px auto;
+        padding: 12px;
+    }
+
+    .upload-card,
+    .skills-card {
+        padding: 20px;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .add-skill {
+        flex-direction: column;
+    }
+}

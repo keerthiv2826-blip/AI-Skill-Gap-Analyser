@@ -1,0 +1,402 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | AI Skill Gap Analyser</title>
+
+    <!-- Bootstrap CSS -->
+    <link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='styles/dashboard.css') }}?v=3"
+>
+
+    <!-- Dashboard CSS -->
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='styles/dashboard.css') }}"
+    >
+</head>
+
+<body>
+
+    <div class="dashboard-container">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="logo">
+                <div class="logo-icon">AI</div>
+                <h3>Skill<span>Analyzer</span></h3>
+            </div>
+
+            <p class="menu-heading">MAIN MENU</p>
+
+            <nav class="sidebar-menu">
+
+                <a href="/dashboard" class="menu-item active">
+                    ⌂ Dashboard
+                </a>
+
+                <a href="/profile" class="menu-item">
+                    👤 My Profile
+                </a>
+
+                <a href="/resume" class="menu-item">
+                    📄 Resume
+                </a>
+
+                <a href="/skill-gap" class="menu-item">
+                    🎯 Skill Gap
+                </a>
+
+                <a href="/assessment" class="menu-item">
+                    📝 Assessments
+                </a>
+
+                <a href="/interview" class="menu-item">
+                    💬 Interview
+                </a>
+
+
+                <a href="/analysis-history" class="menu-item">
+                    📊 Analysis History
+                </a>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <button
+                    type="button"
+                    class="logout-btn"
+                    id="logoutButton"
+                >
+                    ↪ Logout
+                </button>
+
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- TOP NAVBAR -->
+            <header class="top-navbar">
+
+                <div>
+                    <h4>Dashboard</h4>
+                    <p>Welcome to your career development space.</p>
+                </div>
+
+                <div class="user-info">
+
+                    <div class="notification">♧</div>
+
+                    <div class="avatar" id="userAvatar">S</div>
+
+                    <div>
+                        <strong id="userName">Student</strong>
+                        <small id="userEmail">Loading...</small>
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <!-- DASHBOARD PAGE -->
+            <section id="home" class="page-section">
+
+                <!-- WELCOME BANNER -->
+                <div class="welcome-banner">
+
+                    <div>
+
+                        <h2 id="welcomeHeading">
+                            Welcome Back! 👋
+                        </h2>
+
+                        <p>
+                            Every skill you learn brings you closer
+                            to your dream career.
+                        </p>
+
+                        <button
+                            class="start-btn"
+                            type="button"
+                            onclick="window.location.href='/resume'"
+                        >
+                            Get Started →
+                        </button>
+
+                    </div>
+
+                    <div class="banner-icon">🚀</div>
+
+                </div>
+
+
+                <!-- DASHBOARD STATISTICS -->
+                <div class="section-heading">
+
+                    <h3>Your Statistics</h3>
+
+                    <p>
+                        Track your skills and career opportunities.
+                    </p>
+
+                </div>
+
+                <div class="dashboard-cards">
+
+                    <!-- TOTAL SKILLS -->
+                    <div class="dashboard-card">
+
+                        <div class="card-icon blue">💻</div>
+
+                        <h5>Total Skills</h5>
+
+                        <h2 id="totalSkills">0</h2>
+
+                        <p>Skills added to your profile</p>
+
+                    </div>
+
+
+                    <!-- PLACEMENT READINESS SCORE -->
+                    <div class="dashboard-card readiness-card">
+
+                        <div class="card-icon teal">🏆</div>
+
+                        <h5>Placement Readiness</h5>
+
+                        <h2 id="placementReadiness">N/A</h2>
+
+                        <p id="readinessStatus">
+                            Complete your profile to calculate readiness
+                        </p>
+
+                    </div>
+
+
+                    <!-- AVERAGE MATCH -->
+                    <div class="dashboard-card">
+
+                        <div class="card-icon pink">🎯</div>
+
+                        <h5>Average Job Match</h5>
+
+                        <h2 id="averageMatch">0%</h2>
+
+                        <p>Your average job match score</p>
+
+                    </div>
+
+
+                    <!-- RECOMMENDED JOBS -->
+                    <div class="dashboard-card">
+
+                        <div class="card-icon blue">⭐</div>
+
+                        <h5>Recommended Jobs</h5>
+
+                        <h2 id="recommendedJobs">0</h2>
+
+                        <p>Jobs recommended for you</p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- DASHBOARD SECTION -->
+                <div class="section-heading">
+
+                    <h3>Your Dashboard</h3>
+
+                    <p>
+                        Manage your career preparation in one place.
+                    </p>
+
+                </div>
+
+
+                <!-- DASHBOARD CARDS -->
+                <div class="dashboard-cards">
+
+                    <!-- PROFILE CARD -->
+                    <div class="dashboard-card">
+
+                        <div class="card-icon blue">👤</div>
+
+                        <h5>My Profile</h5>
+
+                        <p>
+                            View and update your personal information.
+                        </p>
+
+                        <button
+                            class="profile-btn"
+                            type="button"
+                            onclick="window.location.href='/profile'"
+                        >
+                            My Profile
+                        </button>
+
+                    </div>
+
+
+                    <!-- RESUME CARD -->
+                    <div class="dashboard-card">
+
+                        <div class="card-icon blue">📄</div>
+
+                        <h5>Resume</h5>
+
+                        <p>
+                            Upload your resume and manage your skills.
+                        </p>
+
+                        <button
+                            class="profile-btn"
+                            type="button"
+                            onclick="window.location.href='/resume'"
+                        >
+                            Resume
+                        </button>
+
+                    </div>
+
+
+                    <!-- SKILL GAP CARD -->
+                    <div class="dashboard-card">
+
+                        <div class="card-icon blue">📊</div>
+
+                        <h5>Skill Gap</h5>
+
+                        <p>
+                            Identify missing skills and improve
+                            your job readiness.
+                        </p>
+
+                        <button
+                            class="profile-btn"
+                            type="button"
+                            onclick="window.location.href='/skill-gap'"
+                        >
+                            Skill Gap Analysis
+                        </button>
+
+                    </div>
+
+
+                    <!-- ASSESSMENT CARD -->
+                    <div class="dashboard-card">
+
+                        <div class="card-icon blue">📝</div>
+
+                        <h5>Assessment</h5>
+
+                        <p>
+                            Test your technical knowledge and
+                            check your score.
+                        </p>
+
+                        <button
+                            class="profile-btn"
+                            type="button"
+                            onclick="window.location.href='/assessment'"
+                        >
+                            Assessment
+                        </button>
+
+                    </div>
+
+
+                    <!-- INTERVIEW CARD -->
+                    <div class="dashboard-card">
+
+                        <div class="card-icon pink">💬</div>
+
+                        <h5>Interview Preparation</h5>
+
+                        <p>
+                            Prepare for technical and HR interviews.
+                        </p>
+
+                        <button
+                            class="profile-btn"
+                            type="button"
+                            onclick="window.location.href='/interview'"
+                        >
+                            Practice Now →
+                        </button>
+
+                    </div>
+
+
+                    <!-- PROGRESS CARD -->
+                    <div class="dashboard-card">
+
+                        <div class="card-icon teal">📊</div>
+
+                        <h5>My Progress</h5>
+
+                        <p>
+                            Track your learning and improvement.
+                        </p>
+
+                        <button
+                            class="profile-btn"
+                            type="button"
+                            onclick="window.location.href='/progress'"
+                        >
+                            View Progress →
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- QUICK START -->
+                <div class="quick-start">
+
+                    <h4>Start Your Career Journey</h4>
+
+                    <p>
+                        Upload your resume first to discover your
+                        current skills and career opportunities.
+                    </p>
+
+                    <button
+                        class="primary-btn"
+                        type="button"
+                        onclick="window.location.href='/resume'"
+                    >
+                        Upload Your Resume
+                    </button>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- Dashboard JavaScript: load only once -->
+    <script
+        src="{{ url_for('static', filename='js/dashboard.js') }}"
+    ></script>
+
+</body>
+</html>

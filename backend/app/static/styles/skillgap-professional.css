@@ -1,0 +1,891 @@
+
+/* =====================================================
+   SKILL GAP ANALYSIS - COMPLETE PROFESSIONAL STYLESHEET
+   ===================================================== */
+
+:root {
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --primary-light: #eff6ff;
+    --heading: #153b70;
+    --text: #334155;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --surface: #ffffff;
+    --background: #f3f6fc;
+    --success: #15803d;
+    --danger: #dc2626;
+    --shadow: 0 10px 30px rgba(15, 35, 70, 0.07);
+}
+
+/* ---------------- PAGE ---------------- */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--text);
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.container {
+    width: min(1440px, 94%);
+    max-width: 1440px;
+    margin: 30px auto;
+}
+
+/* ---------------- PAGE HEADER ---------------- */
+
+.page-header {
+    margin-bottom: 28px;
+}
+
+.page-header h1 {
+    color: var(--heading);
+    font-size: 34px;
+    font-weight: 750;
+    margin: 18px 0 10px;
+}
+
+.page-header p {
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+.back-btn {
+    display: inline-block;
+    color: var(--primary);
+    font-weight: 650;
+    text-decoration: none;
+}
+
+.back-btn:hover {
+    text-decoration: underline;
+}
+
+/* ---------------- MAIN JOB SEARCH PANEL ---------------- */
+
+.selection-card {
+    width: 100%;
+    padding: 38px;
+    margin-bottom: 30px;
+    background: var(--surface);
+    border: 1px solid #e8eef7;
+    border-radius: 22px;
+    box-shadow: var(--shadow);
+}
+
+.selection-card > h2 {
+    color: var(--heading);
+    font-size: 30px;
+    font-weight: 750;
+    margin: 0 0 10px;
+}
+
+.selection-card > p {
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+/* ---------------- SEARCH FORM ---------------- */
+
+.job-search-area {
+    display: grid !important;
+    grid-template-columns: 1.15fr 1fr 0.8fr;
+    gap: 22px;
+    align-items: end;
+    margin-top: 30px;
+}
+
+.search-field {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    min-width: 0;
+}
+
+.search-field label,
+.role-selection label {
+    color: var(--heading);
+    font-size: 15px;
+    font-weight: 700;
+}
+
+/* All dropdowns */
+
+.selection-card select {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    min-height: 58px;
+    padding: 0 44px 0 17px;
+    border: 1px solid #d5e1f2;
+    border-radius: 13px;
+    background-color: #fbfdff;
+    color: #172554;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 500;
+    outline: none;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%232563eb' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+    background-size: 17px;
+    transition: 0.2s ease;
+}
+
+.selection-card select:hover {
+    border-color: #93b4f8;
+    background-color: #ffffff;
+}
+
+.selection-card select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.11);
+}
+
+.selection-card select:disabled {
+    background-color: #f1f5f9;
+    color: #94a3b8;
+    cursor: not-allowed;
+}
+
+/* ---------------- SEARCH BUTTON ---------------- */
+
+#searchJobsBtn,
+#analyzeBtn,
+#saveAnalysisBtn {
+    min-height: 55px;
+    padding: 13px 24px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(120deg, #3478f6, #2453d9);
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(37, 99, 235, 0.16);
+    transition: 0.2s ease;
+}
+
+#searchJobsBtn {
+    grid-column: 1 / 2;
+    width: 100%;
+}
+
+#searchJobsBtn:hover:not(:disabled),
+#analyzeBtn:hover:not(:disabled),
+#saveAnalysisBtn:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 9px 20px rgba(37, 99, 235, 0.23);
+}
+
+#searchJobsBtn:disabled,
+#analyzeBtn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* ---------------- STATUS MESSAGES ---------------- */
+
+#jobSearchMessage,
+#selectionMessage,
+#saveMessage {
+    margin-top: 15px;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.6;
+}
+
+/* ---------------- AVAILABLE JOBS SECTION ---------------- */
+
+#jobResultsSection {
+    width: 100%;
+    margin-top: 35px;
+    padding: 30px;
+    background: #f7f9fe;
+    border: 1px solid #e8eef7;
+    border-radius: 20px;
+}
+
+#jobResultsSection[hidden],
+#resultSection[hidden],
+[hidden] {
+    display: none !important;
+}
+
+#jobResultsSection > h2 {
+    color: var(--heading);
+    font-size: 28px;
+    font-weight: 750;
+    margin: 0 0 8px;
+}
+
+#jobResultsSection > p {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+/* ---------------- JOB CARDS GRID ---------------- */
+
+#jobCardsContainer,
+.job-cards-container {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 24px !important;
+    width: 100%;
+    margin-top: 22px;
+    align-items: stretch;
+}
+
+/* Individual job card */
+
+#jobCardsContainer > *,
+.job-cards-container > *,
+.job-card {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start;
+    min-width: 0;
+    width: 100%;
+    min-height: 100%;
+    padding: 26px !important;
+    margin: 0 !important;
+    background: #ffffff !important;
+    border: 1px solid #e2eaf5 !important;
+    border-radius: 18px !important;
+    box-shadow: 0 5px 18px rgba(30, 64, 120, 0.055) !important;
+    transition: transform 0.22s ease, box-shadow 0.22s ease,
+                border-color 0.22s ease !important;
+}
+
+/* Card hover */
+
+#jobCardsContainer > *:hover,
+.job-cards-container > *:hover,
+.job-card:hover {
+    transform: translateY(-4px);
+    border-color: #a9c5fb !important;
+    box-shadow: 0 13px 28px rgba(37, 99, 235, 0.11) !important;
+}
+
+/* Selected card */
+
+#jobCardsContainer .selected-job-card,
+.job-cards-container .selected-job-card {
+    border: 2px solid var(--primary) !important;
+    background: #f8fbff !important;
+}
+
+/* ---------------- JOB CATEGORY BADGE ---------------- */
+
+.job-category-badge,
+#jobCardsContainer .job-category,
+#jobCardsContainer .category,
+#jobCardsContainer h4,
+.job-cards-container .job-category,
+.job-cards-container .category {
+    display: inline-flex;
+    align-self: flex-start;
+    padding: 6px 12px;
+    margin: 0 0 13px;
+    border-radius: 30px;
+    background: #eff6ff;
+    color: #1d4ed8;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.35px;
+    text-transform: uppercase;
+}
+
+/* ---------------- JOB TITLE ---------------- */
+
+#jobCardsContainer h3,
+.job-cards-container h3,
+.job-card h3 {
+    color: #173b70 !important;
+    font-size: 22px !important;
+    font-weight: 750 !important;
+    line-height: 1.4 !important;
+    margin: 0 0 16px !important;
+    overflow-wrap: anywhere;
+}
+
+/* ---------------- JOB DETAILS ---------------- */
+
+#jobCardsContainer p,
+.job-cards-container p,
+.job-card p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 0 0 12px;
+    overflow-wrap: anywhere;
+}
+
+.job-company,
+#jobCardsContainer .job-company {
+    color: #334155 !important;
+    font-weight: 650;
+}
+
+.job-location,
+#jobCardsContainer .job-location {
+    color: #64748b;
+}
+
+.job-type,
+#jobCardsContainer .job-type {
+    color: #475569;
+}
+
+.job-salary,
+#jobCardsContainer .job-salary {
+    color: var(--success);
+    font-weight: 700;
+}
+
+/* ---------------- REQUIRED SKILLS ---------------- */
+
+.job-required-skills,
+#jobCardsContainer .job-required-skills {
+    width: 100%;
+    margin: 12px 0 20px;
+}
+
+.job-required-skills strong,
+#jobCardsContainer .job-required-skills strong,
+#jobCardsContainer > * strong {
+    display: block;
+    color: #263d60;
+    font-size: 14px;
+    font-weight: 700;
+    margin: 8px 0;
+}
+
+.job-skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.job-skill-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 7px 11px;
+    border: 1px solid #dbeafe;
+    border-radius: 8px;
+    background: #eff6ff;
+    color: #1e40af;
+    font-size: 12px;
+    font-weight: 650;
+}
+
+.job-no-skills {
+    width: 100%;
+    padding: 12px;
+    border-radius: 9px;
+    background: #f8fafc;
+    color: #64748b;
+    font-size: 13px !important;
+}
+
+/* ---------------- JOB DESCRIPTION ---------------- */
+
+.job-description,
+#jobCardsContainer .job-description {
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.7;
+    margin: 5px 0 18px;
+}
+
+/* ---------------- JOB CARD ACTIONS ---------------- */
+
+.job-card-actions,
+.job-actions,
+#jobCardsContainer .job-card-actions,
+#jobCardsContainer .job-actions {
+    display: flex !important;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    margin-top: auto !important;
+    padding-top: 18px;
+    border-top: 1px solid #edf1f7;
+}
+
+/* Apply link */
+
+.job-apply-link,
+#jobCardsContainer a,
+.job-cards-container a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 43px;
+    padding: 10px 15px;
+    border: 1px solid #c8d8f5;
+    border-radius: 9px;
+    background: #ffffff;
+    color: var(--primary-dark);
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+
+.job-apply-link:hover,
+#jobCardsContainer a:hover,
+.job-cards-container a:hover {
+    background: var(--primary-light);
+    border-color: var(--primary);
+    text-decoration: none;
+}
+
+/* Select job button */
+
+.job-select-btn,
+#jobCardsContainer button,
+.job-cards-container button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 43px;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 9px;
+    background: var(--primary);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.job-select-btn:hover,
+#jobCardsContainer button:hover,
+.job-cards-container button:hover {
+    background: var(--primary-dark);
+    transform: translateY(-1px);
+}
+
+.selected-job-card .job-select-btn {
+    background: var(--success);
+}
+
+/* No jobs message */
+
+.no-jobs-message {
+    grid-column: 1 / -1;
+    padding: 35px;
+    border: 1px dashed #cbd5e1;
+    border-radius: 14px;
+    background: #ffffff;
+    color: var(--muted);
+    text-align: center;
+}
+
+/* ---------------- SELECTED JOB ---------------- */
+
+.role-selection {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 16px;
+    align-items: end;
+    margin-top: 30px;
+}
+
+.role-selection label {
+    grid-column: 1 / -1;
+}
+
+#analyzeBtn {
+    min-width: 190px;
+}
+
+/* ---------------- ANALYSIS RESULTS ---------------- */
+
+.result-section {
+    margin-top: 30px;
+}
+
+.score-card,
+.skill-card,
+.recommendation-card,
+.roadmap-card,
+.empty-card {
+    background: #ffffff;
+    border: 1px solid #e8eef7;
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+}
+
+.score-card {
+    padding: 35px;
+    text-align: center;
+}
+
+.score-card h2 {
+    color: var(--heading);
+    font-weight: 750;
+}
+
+.score-circle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 155px;
+    height: 155px;
+    margin: 25px auto;
+    border: 12px solid #dbeafe;
+    border-radius: 50%;
+    background: #f8fbff;
+    color: var(--primary);
+    font-size: 32px;
+    font-weight: 800;
+}
+
+/* ---------------- MATCHING AND MISSING SKILLS ---------------- */
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    margin-top: 25px;
+}
+
+.skill-card {
+    padding: 28px;
+}
+
+.skill-card h3 {
+    color: var(--heading);
+    font-size: 20px;
+    font-weight: 750;
+    margin-bottom: 18px;
+}
+
+.skill-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* ---------------- RECOMMENDATIONS ---------------- */
+
+.recommendation-card,
+.roadmap-card {
+    padding: 32px;
+    margin-top: 25px;
+}
+
+.recommendation-card h2,
+.roadmap-card h2 {
+    color: var(--heading);
+    font-weight: 750;
+}
+
+.recommendation-item {
+    padding: 20px;
+    margin-top: 16px;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    background: #fbfdff;
+}
+
+/* ---------------- LEARNING ROADMAP ---------------- */
+
+#learningRoadmapSection {
+    width: 100%;
+    margin-top: 28px;
+    padding: 32px;
+    background: #ffffff;
+    border: 1px solid #e5ebf5;
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+}
+
+.roadmap-header h2 {
+    color: var(--heading);
+    font-size: 27px;
+    font-weight: 750;
+}
+
+.roadmap-header p {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.progress-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 12px;
+}
+
+.progress-heading h3 {
+    color: var(--heading);
+    font-size: 19px;
+    font-weight: 700;
+    margin: 0;
+}
+
+#roadmapProgressPercentage {
+    color: var(--primary);
+    font-size: 19px;
+    font-weight: 750;
+}
+
+#roadmapProgressBar {
+    width: 100%;
+    height: 13px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: #e8eef7;
+}
+
+#roadmapProgressFill {
+    height: 100%;
+    border-radius: 20px;
+    background: linear-gradient(90deg, #60a5fa, #2563eb);
+    transition: width 0.35s ease;
+}
+
+#roadmapTaskCount {
+    margin-top: 10px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+#roadmapWeeks {
+    margin-top: 25px;
+}
+
+.roadmap-week-card {
+    padding: 22px;
+    margin-bottom: 18px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: #f9fbff;
+}
+
+.roadmap-week-card h3 {
+    color: #1e3a8a;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.roadmap-task {
+    padding: 15px;
+    margin-top: 12px;
+    border: 1px solid #e5eaf2;
+    border-radius: 10px;
+    background: #ffffff;
+}
+
+.roadmap-task-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--heading);
+    font-weight: 650;
+}
+
+.roadmap-task-label input {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--primary);
+}
+
+.roadmap-task a {
+    color: var(--primary);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.roadmap-task a:hover {
+    text-decoration: underline;
+}
+
+/* ---------------- ACTION BUTTONS ---------------- */
+
+.action-area {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+#reAnalyzeBtn {
+    min-height: 55px;
+    padding: 13px 24px;
+    border: none;
+    border-radius: 12px;
+    background: #475569;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+#reAnalyzeBtn:hover {
+    background: #334155;
+}
+
+/* ---------------- EMPTY STATE ---------------- */
+
+.empty-card {
+    padding: 55px 30px;
+    text-align: center;
+}
+
+.empty-icon {
+    font-size: 48px;
+    margin-bottom: 18px;
+}
+
+.empty-card h2 {
+    color: var(--heading);
+    font-size: 28px;
+    font-weight: 750;
+}
+
+.empty-card p {
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+/* ---------------- RESPONSIVE TABLET ---------------- */
+
+@media (max-width: 950px) {
+    .job-search-area {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    #searchJobsBtn {
+        grid-column: 1 / -1;
+    }
+
+    #jobCardsContainer,
+    .job-cards-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+}
+
+/* ---------------- RESPONSIVE MOBILE ---------------- */
+
+@media (max-width: 650px) {
+    .container {
+        width: 94%;
+        margin: 18px auto;
+    }
+
+    .selection-card {
+        padding: 22px 17px;
+        border-radius: 16px;
+    }
+
+    .selection-card > h2 {
+        font-size: 24px;
+    }
+
+    .job-search-area {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    #searchJobsBtn {
+        grid-column: auto;
+    }
+
+    #jobCardsContainer,
+    .job-cards-container {
+        grid-template-columns: 1fr !important;
+        gap: 16px !important;
+    }
+
+    #jobResultsSection {
+        padding: 18px;
+    }
+
+    #jobResultsSection > h2 {
+        font-size: 23px;
+    }
+
+    #jobCardsContainer > *,
+    .job-cards-container > *,
+    .job-card {
+        padding: 20px !important;
+    }
+
+    #jobCardsContainer h3,
+    .job-cards-container h3,
+    .job-card h3 {
+        font-size: 19px !important;
+    }
+
+    .role-selection {
+        grid-template-columns: 1fr;
+    }
+
+    #analyzeBtn {
+        width: 100%;
+    }
+
+    .skills-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .recommendation-card,
+    .roadmap-card,
+    .skill-card,
+    #learningRoadmapSection {
+        padding: 22px 17px;
+    }
+
+    .job-card-actions,
+    .job-actions,
+    #jobCardsContainer .job-card-actions,
+    #jobCardsContainer .job-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .job-apply-link,
+    .job-select-btn,
+    #jobCardsContainer a,
+    #jobCardsContainer button {
+        width: 100%;
+    }
+
+    .action-area {
+        flex-direction: column;
+    }
+
+    .action-area button {
+        width: 100%;
+    }
+
+    .page-header h1 {
+        font-size: 28px;
+    }
+}
